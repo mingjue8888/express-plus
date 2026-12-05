@@ -5,11 +5,11 @@ export interface Role {
     permissions: string[];
 }
 
-export interface RBAC0User {
+export interface RBAC0 {
     roles: Role[];
 }
 
-export interface LoginAccount extends RBAC0User {
+export interface LoginUser extends RBAC0 {
     isUnauthorized: boolean;
     unauthorizedError: string;
     unauthorizedMessage: string;

@@ -12,7 +12,7 @@ import passport from "passport";
 import {ExtractJwt, Strategy, StrategyOptions} from "passport-jwt";
 import {Middleware} from "./async-middleware";
 import PermissionDeniedResponseError from "./permission-denied-response-error";
-import {LoginAccount} from "./rbac0";
+import {LoginUser} from "./rbac0";
 import ResponseError from "./response-error";
 import Router from "./router";
 import ServerErrorResponseError from "./server-error-response-error";
@@ -59,7 +59,7 @@ function errorHandler(
 
 declare global {
     namespace Express {
-        interface User extends LoginAccount {}
+        interface User extends LoginUser {}
         interface Response {
             signToken: (sub: string) => { accessToken: string; jwtPayload: JWTPayload; };
             body?: any;
@@ -80,7 +80,7 @@ type JWTPayload =
     Required<Pick<JwtPayload, "exp" | "sub" | "iat" | "jti">>;
 
 interface StartupOptions extends EnvOptions {
-    authenticate?: <T extends LoginAccount>(token: JWTPayload) => Promise<T>;
+    authenticate?: <T extends LoginUser>(token: JWTPayload) => Promise<T>;
     onError?: (err: Error) => ResponseError | void;
 }
 
