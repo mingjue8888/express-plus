@@ -1,6 +1,6 @@
 import ResponseError from "./response-error";
 
-export default class WrongParamsResponseError extends ResponseError {
+export default class BadRequestResponseError extends ResponseError {
     getHttpResponseStatus(): number {
         return 400;
     }

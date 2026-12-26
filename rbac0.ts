@@ -10,10 +10,10 @@ export interface RBAC0 {
 }
 
 export interface LoginUser extends RBAC0 {
-    isUnauthorized: boolean;
+    unauthorized: boolean;
     unauthorizedError: string;
     unauthorizedMessage: string;
-    isLocked: boolean;
+    locked: boolean;
     lockedError: string;
     lockedMessage: string;
 }

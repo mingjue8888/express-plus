@@ -11,13 +11,13 @@ import morgan from "morgan";
 import passport from "passport";
 import {ExtractJwt, Strategy, StrategyOptions} from "passport-jwt";
 import {Middleware} from "./async-middleware";
-import PermissionDeniedResponseError from "./permission-denied-response-error";
 import {LoginUser} from "./rbac0";
 import ResponseError from "./response-error";
+import UnauthorizedResponseError from "./response-error-401";
+import PermissionDeniedResponseError from "./response-error-403";
+import TooManyRequestsResponseError from "./response-error-429";
+import ServerErrorResponseError from "./response-error-500";
 import Router from "./router";
-import ServerErrorResponseError from "./server-error-response-error";
-import TooManyRequestsResponseError from "./too-many-requests-response-error";
-import UnauthorizedResponseError from "./unauthorized-response-error";
 
 function errorConverter(onError?: (err: Error) => ResponseError | void): Middleware {
     return function (
@@ -141,8 +141,8 @@ export default function app(routers: DeepArray<Router>, opt?: StartupOptions) {
         }
 
         opt.authenticate(payload)
-            .then(user => user.isUnauthorized ? Promise.reject(new UnauthorizedResponseError(user.unauthorizedError, user.unauthorizedMessage)) : user)
-            .then(user => user.isLocked ? Promise.reject(new PermissionDeniedResponseError(user.lockedError, user.lockedMessage)) : user)
+            .then(user => user.unauthorized ? Promise.reject(new UnauthorizedResponseError(user.unauthorizedError, user.unauthorizedMessage)) : user)
+            .then(user => user.locked ? Promise.reject(new PermissionDeniedResponseError(user.lockedError, user.lockedMessage)) : user)
             .then(user => next(null, user))
             .catch(err => next(err, false));
     });

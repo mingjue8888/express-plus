@@ -1,6 +1,6 @@
 import ResponseError from "./response-error";
 
-export default class CatchCrawlerResponseError extends ResponseError {
+export default class TeapotResponseError extends ResponseError {
     getHttpResponseStatus(): number {
         return 418;
     }
