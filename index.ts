@@ -1,12 +1,12 @@
-import "dotenv/config";
+import "@mingjue8888/base-dependencies/dotenv";
 import logger from "@mingjue8888/base-dependencies/logger";
+import _ from "@mingjue8888/functional-programming/lodash";
 import compression from "compression";
 import cors from "cors";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import Joi from "joi";
 import jwt, {JwtPayload} from "jsonwebtoken";
-import _ from "lodash";
 import morgan from "morgan";
 import passport from "passport";
 import {ExtractJwt, Strategy, StrategyOptions} from "passport-jwt";
